@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=JetBrains+Mono:wght@100;300;400&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Cyber Goddess Palette */
+  --color-bg-deep:       #0D0B0A;
+  --color-bg-mid:        #141210;
+  --color-bg-panel:      rgba(20, 18, 16, 0.85);
+  --color-sage:          #A5BC91;
+  --color-sage-light:    #CEE0BF;
+  --color-sage-dim:      rgba(165, 188, 145, 0.35);
+  --color-sage-glow:     rgba(165, 188, 145, 0.6);
+  --color-gold:          #D4AF6A;
+  --color-gold-bright:   #FFD700;
+  --color-rose:          #E8A0B0;
+  --color-rose-bright:   #FF69B4;
+  --color-emerald:       #5CDB95;
+  --color-cyan:          #7FFFD4;
+  --color-stone:         #3A3530;
+  --color-text-primary:  #EDE8E0;
+  --color-text-muted:    rgba(237, 232, 224, 0.5);
+
+  /* Typography */
+  --font-baroque: 'Cormorant Garamond', serif;
+  --font-cyber:   'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100svh;
+  background: var(--color-bg-deep);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Utility classes */
+.font-baroque { font-family: var(--font-baroque); }
+.font-cyber   { font-family: var(--font-cyber); }
+
+.holo-glow {
+  filter: drop-shadow(0 0 6px var(--color-sage-glow)) drop-shadow(0 0 18px rgba(165, 188, 145, 0.3));
+}
+.holo-text-glow {
+  text-shadow: 0 0 12px var(--color-sage-glow), 0 0 28px rgba(165, 188, 145, 0.25);
+}
+.gold-text-glow {
+  text-shadow: 0 0 12px rgba(212, 175, 106, 0.8), 0 0 28px rgba(212, 175, 106, 0.4);
+}
+.rose-text-glow {
+  text-shadow: 0 0 12px rgba(232, 160, 176, 0.8), 0 0 28px rgba(232, 160, 176, 0.4);
+}
+.emerald-text-glow {
+  text-shadow: 0 0 12px rgba(92, 219, 149, 0.8), 0 0 28px rgba(92, 219, 149, 0.4);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes water-ripple {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(3); opacity: 0; }
+}
+@keyframes scanline {
+  0% { top: -5%; }
+  100% { top: 105%; }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
